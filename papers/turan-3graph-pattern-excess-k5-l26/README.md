@@ -16,7 +16,10 @@ then published explicit weighted patterns on 26 labels whose density is above 3/
 **Goal.** Find a pattern on at most 26 labels that beats 3/4 by more.
 The score is the excess over 3/4 in units of 10⁻¹⁷, rounded down.
 The baseline is **77835**, from an excess of 84097/108045032598220500,
-about 7.7835 × 10⁻¹³. The next target is **77836**.
+about 7.7835 × 10⁻¹³. The current verified record is **78595**
+([`submissions/keven_crick_2026_k5_l26_78595.json`](submissions/keven_crick_2026_k5_l26_78595.json),
+excess 261984949614645797967859/333333333335333333333337333333333336,
+about 7.8595 × 10⁻¹³). The next target is **78596**.
 
 This is not the best known lower bound on π(K₅⁽³⁾): a 552-label pattern
 reaches about 3.86 × 10⁻¹² (score 385898); see "Why the cap is 26 labels".
@@ -149,6 +152,20 @@ self-test rejects both.
   (432735, 252291). Their excesses are above 1.3117 × 10⁻¹³ and
   7.7835 × 10⁻¹³. The second pattern is the baseline. It is the best public
   pattern on at most 26 labels found on 29 December 2026, and it is Teschke's.
+* **Verified improvement (78595)** is in
+  [`submissions/keven_crick_2026_k5_l26_78595.json`](submissions/keven_crick_2026_k5_l26_78595.json)
+  (Keven Crick, 29 December 2026). It retains Teschke's 26-label support
+  (275 arrows and 857 missing triples; full credit for the support stays with
+  Teschke) and re-optimizes the label masses via high-precision projected
+  Newton KKT optimization on the simplex, rationalized to compact 13-digit
+  total mass N = 1,000,000,000,002 (P = 250,000,000,000,714,045,151,159,062,606,096,425,
+  N³ − 4P = 3,143,819,395,375,749,575,614,308, score **78595**, +760 over the
+  baseline). Independently checked by exact-integer Bareiss curvature (ruling
+  out another score unit inside the certified local ball on this fixed
+  support), exact integer branch-and-bound over all 1,132 single- and
+  640,146 double-omission support edits at fixed weights (0 affordable
+  repairs), and a pure-core Lean 4.37.0 dual-ISA (`x86_64` + `aarch64`)
+  formal verification.
 
 [`data/baseline.json`](data/baseline.json) is the second pattern and
 [`data/teschke_small.json`](data/teschke_small.json) is the first, with

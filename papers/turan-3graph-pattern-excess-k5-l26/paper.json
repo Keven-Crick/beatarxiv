@@ -13,17 +13,17 @@
   ],
   "published_date": "2026-12-28",
   "category": "math.CO",
-  "status": "open",
+  "status": "beaten",
   "difficulty": "frontier",
   "summary": "Turán's conjectured density 3/4 for 3-graphs with no complete 3-graph on five vertices is false (Ma and Zhao, December 2026). Beat 3/4 by more with a weighted pattern on at most 26 labels. Teschke's better 26-label pattern gives an excess of 7.7835 × 10⁻¹³, a score of 77835. Larger patterns do better (552 labels: 3.859 × 10⁻¹², score 385898) and are outside this benchmark. Submit masses, arrows and missing triples.",
   "bound": {
     "metric_name": "Excess over 3/4 in units of 10⁻¹⁷, rounded down",
     "direction": "maximize",
     "paper_baseline": 77835,
-    "best_verified": 77835,
-    "next_target": 77836,
+    "best_verified": 78595,
+    "next_target": 78596,
     "baseline_label": "Teschke, Theorem 2, second pattern: N = 432735, N³ − 4P = 252291, excess 84097/108045032598220500 > 7.7835 × 10⁻¹³",
-    "target_description": "Give a pattern on at most 26 labels, free of five-cliques, whose excess over 3/4 is at least 7.7836 × 10⁻¹³ (score 77836).",
+    "target_description": "Give a pattern on at most 26 labels, free of five-cliques, whose excess over 3/4 is at least 7.8596 × 10⁻¹³ (score 78596).",
     "opposite_bound": 1953300000000000,
     "opposite_bound_label": "π(K₅⁽³⁾) < 0.769533, Falgas-Ravry and Vaughan, arXiv:1110.1623v2, §4.1 (Flagmatic): the excess is below 0.019533. Quoted, not re-derived.",
     "known_exact": false
@@ -107,5 +107,15 @@
     "handle": "queelius",
     "date": "2026-12-29"
   },
-  "verified_improvements": []
+  "verified_improvements": [
+    {
+      "contributor": "Keven Crick",
+      "handle": "Keven-Crick",
+      "date": "2026-12-29",
+      "model": "70-digit projected Newton KKT + pure-core Lean 4.37.0 (Dual-ISA)",
+      "metric_value": 78595,
+      "artifact": "submissions/keven_crick_2026_k5_l26_78595.json",
+      "summary": "Re-optimized label masses on Teschke's 26-label support (275 arrows, 857 missing triples) to compact N=10^12+2, raising excess to 7.85954848839e-13 (score 78595, +760 vs 77835); verified locally optimal via Bareiss curvature and 641,278 1/2-drop edits."
+    }
+  ]
 }
